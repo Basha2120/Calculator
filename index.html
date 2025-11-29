@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8" />
+    <title>Calculator</title>
+    <link rel="stylesheet" type="text/css" href="styles.css"/>
+    <script src="server.js" defer></script>
+</head>
+<body>
+    
+    <div class="box">
+        <p id="sol">0</p>
+        <div class="rows">
+            <button class="operator" onclick="clearEvent('AC')">AC</button>
+            <button class="operator" onclick="operatorInput('%')">%</button>
+            <button class="operator" >BS</button>
+            <button class="operator" onclick="operatorInput('/')">/</button>
+        </div>
+        <div class="rows">
+            <button onclick="executeEvent('7')">7</button>
+            <button onclick="executeEvent('8')">8</button>
+            <button onclick="executeEvent('9')">9</button>
+            <button class="operator" onclick="operatorInput('*')">X</button>
+            
+        </div>
+        <div class="rows">
+            <button onclick="executeEvent('4')">4</button>
+            <button onclick="executeEvent('5')">5</button>
+            <button onclick="executeEvent('6')">6</button>
+            <button class="operator" onclick="operatorInput('-')">-</button>
+        </div>
+        <div class="rows">
+            <button onclick="executeEvent('1')">1</button>
+            <button onclick="executeEvent('2')">2</button>
+            <button onclick="executeEvent('3')">3</button>
+            <button class="operator" onclick="operatorInput('+')">+</button>
+        </div>
+        <div class="rows">
+            <button onclick="executeEvent('00')">00</button>
+            <button onclick="executeEvent('0')">0</button>
+            <button onclick="executeEvent('.')">.</button>
+            <button class="equals" onclick="executeEquals()">=</button>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+.box{
+    width: 350px;
+    height: 500px;
+    background-color: rgb(228, 223, 223);
+    border: 2px solid black;
+    margin-top: 150px;
+    margin-left: 575px;
+    display: flex;
+    flex-direction: column;
+}
+
+.rows{
+    width: 100%;
+    height: calc(100% / 6);
+    display: flex;
+    flex-direction: row;
+}
+
+button{
+    flex: 1;
+    margin: 7px;
+    background-color: white;
+    font-size: 25px;
+    font-family: sans-serif;
+    border-radius: 50%;
+}
+
+.operator{
+    background-color: rgb(151, 144, 144);
+}
+
+.equals{
+    background-color: red;
+}
+
+
