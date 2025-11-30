@@ -1,60 +1,41 @@
 let val=document.getElementById("sol");
 
-let arg1=null;
-let currentInput="";
-let operator;
+let expression="";
 
 function executeEvent(num){
-    currentInput+=num;
-    val.innerText=currentInput;
+    expression+=num;
+    val.innerText=expression;
 }
 
 function operatorInput(op){
-    if(currentInput==="")
-        return;
-    arg1=Number(currentInput);
-    operator=op;
-    currentInput="";
+    expression+=op;
+    val.innerText=expression;
+}
+
+function backSpace(){
+    if(expression.length>0){
+    expression=expression.substring(0,expression.length-1);
+    val.innerText=expression;
+    }
 }
 
 function executeEquals(){
-    if(arg1==null || currentInput==="")
-        return;
-
-    let arg2=Number(currentInput);
-    let result;
-    switch(operator){
-        case '+':
-            result=arg1+arg2;
-            break;
-        case '-':
-            result=arg1-arg2;
-            break;
-        case '*':
-            result=arg1*arg2;
-            break;
-        case '%':
-            result=arg1%arg2;
-            break;
-        case '/':
-            result = (arg2 === 0) ? "Error" : arg1 / arg2;
-            break;
-        default:
-            result="Error";
+    try{
+        let result=eval(expression);
+        val.innerText=result;
+        expression=""+result;
     }
-    val.innerText=result;
+    catch{
+        val.innerText="Error";
+        expression="";
+    }
 
-    arg1=null;
-    currentInput=""+result;
-    operator=null;
 }
 
 function clearEvent(inp)
 {
     if(inp==="AC"){
-        arg1=null;
-        currentInput="";
-        operator=null;
+        expression="";
         val.innerText=0;
     } 
 }
